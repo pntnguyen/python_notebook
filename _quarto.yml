@@ -1,0 +1,27 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Python notebook"
+  author: "Nguyen Pham Nguyen The"
+  date: last-modified
+  chapters:
+    - index.qmd
+    - setup.qmd
+    - py_basic.qmd
+    - mathematic.qmd
+
+toc: true
+toc-depth: 4
+
+bibliography: references.bib
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+
+
+

@@ -1,0 +1,353 @@
+# Mathematic
+
+## Linear algebra
+
+### Singular and non-singular matrix
+
+A linear system has unique solution is called non-singular 
+
+A linear system has no solution or infinite solution is called singular 
+
+A linear system can be wrote as a matrix:
+
+$$
+\begin{aligned}
+a + b + c = 0\\
+a + 2b + c = 0\\
+a + b + 3c = 0\\
+\end{aligned}
+$$
+
+$$
+\begin{pmatrix}
+1 & 1 & 1 \\
+1 & 2 & 1 \\
+1 & 1 & 3
+\end{pmatrix}
+\begin{pmatrix}
+a \\ b \\ c
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 0 \\ 0
+\end{pmatrix}
+$$
+
+### Linear dependence
+
+If a row of matrix have the linear relationship with other row in the linear system we call rows are linearly dependent, for example
+
+$$
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+1 & 1 & 0
+\end{pmatrix}
+$$
+
+Row 1 + Row 2 = Row 3
+
+Row 3 depends on rows 1 and 2 
+
+Rows are linearly dependent
+
+::: {.callout-note}
+So the non-singular linear system is independent, and the singular linear system is independent
+:::
+
+### Determinant
+
+#### 2x2 matrix {.unnumbered}
+
+$$
+\begin{pmatrix}
+a & c \\
+b & d  
+\end{pmatrix}
+$$
+
+The determinant of a matrix equal $det = a.d - b.c$
+
+Caculate determinant in python
+
+```{python}
+import numpy as np
+a = np.array([[1,2],[3,4]])
+print(f'matrix a: \n {a}')
+print(f'determinant of a = {np.linalg.det(a)}')
+```
+
+#### 3x3 matrix {.unnumbered}
+
+A figure below show how to calculate determinant for 3x3 matrix. In the following code, I show how to reshape a vector to a 3x3 matrix and calculate the determinant.
+
+![](./fig/3x3_determinant.png)
+
+```{python}
+## create vector b
+b = np.array([1,1,1,1,2,1,1,1,2])
+## reshape to 3x3 matrix
+m_b = np.reshape(b,shape=(3,3))
+## calculate determinant
+d_b = np.linalg.det(m_b)
+
+print(f'vector b: {b}')
+print(f'b after being reshaped to 3x3 matrix: \n {m_b}')
+print(f'determinant of b={d_b}')
+```
+
+::: {.callout-note}
+The non-singular matrix have the deminant $\neq 0$, and the singular matrix have the deminant $= 0$
+:::
+
+### Diagonals
+
+Main diagonal:  Consists of elements $(a_{ij})$ where the row index equals the column index $(i=j)$. It runs from the top-left to the bottom-right corner.
+
+$$
+\begin{pmatrix}
+a_{ij} & * & *\\
+* & a_{ij} & *\\
+* & * & a_{ij}
+\end{pmatrix}
+$$
+
+If a matrix have the value below the main diagonal $= 0$, the determinant = times of main diagonal elements
+
+$$
+\begin{pmatrix}
+a_{ij} & * & *\\
+0 & a_{ij} & *\\
+0 & 0 & a_{ij}
+\end{pmatrix}
+$$
+
+
+```{python}
+m = np.array([[1,1,1],[0,2,2],[0,0,3]])
+print(f'matrix m: \n {m}')
+print(f'determinant of m = {np.linalg.det(m)} = 1x2x3')
+```
+
+If a matrix have 0 value in the main diagonal, the determinant = 0
+
+$$
+\begin{pmatrix}
+a_{ij} & * & *\\
+0 & a_{ij} & *\\
+0 & 0 & 0
+\end{pmatrix}
+$$
+
+```{python}
+m = np.array([[1,1,1],[0,2,2],[0,0,0]])
+print(f'matrix m: \n {m}')
+print(f'determinant of m = {np.linalg.det(m)}')
+```
+
+
+## Vector and matrix
+
+### Add and subtracting 
+
+Vector
+
+$$
+\begin{aligned}
+a &= [a_1,a_2,...,a_n] \\
+b &= [b_1,b_2,...,b_n] \\
+c &= a + b \\
+c_i &= a_i + b_i 
+\end{aligned}
+$$
+
+Matrix
+
+$$
+\begin{aligned}
+A &= \begin{Bmatrix}
+a_{11} & a_{21} & ... & a_{ij}\\
+a_{12} & a_{22} & ... & a_{ij}\\
+a_{ij} & a_{ij} & ... & a_{ij}
+\end{Bmatrix}\\
+B &= \begin{Bmatrix}
+b_{11} & b_{21} & ... & b_{ij}\\
+b_{12} & b_{22} & ... & b_{ij}\\
+b_{ij} & b_{ij} & ... & b_{ij}
+\end{Bmatrix}\\
+C &= A + B \\
+c_{i,j} &= a_{i,j}+b_{i,j}
+\end{aligned}
+$$
+
+
+
+```{python}
+import numpy as np
+### add/subtract vectors
+a = np.array([1,3])
+b = np.array([4,2])
+print(a)
+print(b)
+a + b
+```
+
+```{python}
+## add/subtract matrix
+A = np.matrix([[1,2],
+               [3,4]])
+B = np.matrix([[4,3],
+               [2,1]])
+A + B
+```
+
+```{python}
+## broastcasting: add a matrix to a vector = add each element i of vector to column i of matrix
+print(A)
+print(a)
+A + a + 1
+```
+
+### Mutiplication
+
+Two vectors/matrices can be multiplied if number of columns in first matrix = number of rows in second matrix. Then select column i of 1st matrix and rows i of 2nd matrix then multiple two vectors
+
+$$
+c_{i,j} = \sum_{k}a_{i,k}b_{k,j} 
+$$
+
+```{python}
+A = np.matrix([[3,1],
+               [2,1]])
+
+B = np.matrix([[1,2],
+               [3,1]])
+print(f'''
+"A:"\n{A}\n
+"B:"\n{B}\n
+"B*A:"\n{B*A}\n
+"A*B:"\n{A*B}\n
+''')
+```
+
+### Transpose matrix
+
+```{python}
+## transpose matrix
+print(A)
+print(A.T)
+print((A*B).T == B.T*A.T)
+print((A*B).T == A.T*B.T) 
+```
+
+### Inner and outer product
+
+```{python}
+### inner product = dot product
+a.T@b
+### outer product = rank 1 matrix
+a.T*b
+b.T*a
+```
+
+### Identity and inverse matrices
+
+- Indentity matrix = a matrix does not change the vector multiply with it. Denote as $I_N \in \mathcal{R}^{N \times N}$
+
+$$
+\forall_{x \in \mathcal{R}^N} : I_{N}x = x
+$$
+
+```{python}
+I = np.diag([1,1,1])
+a = np.array([3,4,1])
+print(I)
+print(a)
+I@a
+```
+
+- Inverse matrix: obtain using Gauss elimination
+
+The matrix inverse $A^{-1}$ of square matrix $A \in \mathcal{R}^{N \times N}$ is defined by
+
+$$
+A^{-1}A = I_{N}
+$$
+
+This allow solving the linear systems of the form $Ax = b$
+
+$$
+\begin{aligned}
+Ax &= b \\ 
+A^{-1}Ax &= A^{-1}b \\
+I_N x &= A^{-1}b \\ 
+x &= A^{-1}b
+\end{aligned}
+$$
+
+Remark: This is only possible if $A^{-1}$ exist (has full rank)
+
+
+```{python}
+A = np.matrix([[1,1],[2,0]])
+print(A)
+print(np.linalg.inv(A)) # get inverse matrix
+np.linalg.inv(A)@A ## have indentity matrix
+```
+
+Solve linear system $x = A^{-1}b$
+
+```{python}
+b = np.array([2,1])
+np.linalg.inv(A)@b
+```
+
+## Linear Dependence and Span
+
+The span of a set of vectors is the set of all points obtained by linear combination
+$$
+\begin{pmatrix}1&1\\2&0\end{pmatrix} \begin{pmatrix}3\\2\end{pmatrix} = 3 \begin{pmatrix}1\\2\end{pmatrix}
++ 2 \begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}3\\6\end{pmatrix} \begin{pmatrix}2\\0\end{pmatrix}
+= \begin{pmatrix}5\\6\end{pmatrix} 
+$$
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.matrix([[1,1],[2,0]])
+x = np.array([3,2])
+print(A@x)
+```
+
+```{python}
+## plot
+
+b = np.array(A@x).flatten()
+A1 = np.array(A[:, 0]).flatten()   
+A2 = np.array(A[:, 1]).flatten()   
+
+
+plt.arrow(0, 0, A1[0], A1[1], 
+          head_width=0.1,color='red')
+plt.arrow(0, 0, A2[0], A2[1], 
+          head_width=0.1,color='blue')
+plt.plot([0,A1[0]*x[0]], [0,A1[1]*x[0]],
+         linestyle = "dashed",color='red')
+plt.plot([3,5], [6,6],
+         linestyle = "dashed",color='black')
+plt.plot([2,5], [0,6],
+         linestyle = "dashed",color='black')
+plt.plot([0,A2[0]*x[1]], [0,A2[1]*x[1]],
+         linestyle = "dashed",color='blue')
+plt.arrow(0, 0, b[0], b[1], 
+          head_width=0.1,color='black')
+plt.axhline(0, color='black', linewidth=0.5)
+plt.axvline(0, color='black', linewidth=0.5)
+plt.xticks(np.arange(0, 11, 1))
+plt.yticks(np.arange(0, 11, 1))
+plt.xlim(-1, 7)
+plt.ylim(-1, 7)
+plt.grid(True)
+plt.show()
+```

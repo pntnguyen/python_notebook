@@ -1,0 +1,23 @@
+{
+  "index.qmd": {
+    "index.html": "d3106501"
+  },
+  "intro.qmd": {
+    "intro.html": "ec7a6f62"
+  },
+  "summary.qmd": {
+    "summary.html": "5b03a315"
+  },
+  "references.qmd": {
+    "references.html": "499c9e9c"
+  },
+  "setup.qmd": {
+    "setup.html": "f96f63ef"
+  },
+  "py_basic.qmd": {
+    "py_basic.html": "bf58f7c0"
+  },
+  "mathematic.qmd": {
+    "mathematic.html": "fafa5420"
+  }
+}

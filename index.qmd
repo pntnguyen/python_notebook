@@ -1,0 +1,3 @@
+# Preface {.unnumbered}
+
+This is an e-note book when Nguyen learn python for Data Science and Machine Learning

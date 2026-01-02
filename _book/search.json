@@ -1,0 +1,42 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Python notebook",
+    "section": "",
+    "text": "Preface\nThis is an e-note book when Nguyen learn python for Datascience and Machine Learning",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "1  Install and setup",
+    "section": "",
+    "text": "1.1 Create an environment in miniconda",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#create-an-environment-in-miniconda",
+    "href": "setup.html#create-an-environment-in-miniconda",
+    "title": "1  Install and setup",
+    "section": "",
+    "text": "Search “annaconda prompt” in the computer\nCreate conda enviroment:\n\nconda create -n “environment_name” python=3.12 -y\n\nActivate the environment:\n\nconda activate “environment_name”\n\nInstall libraries:\n\npip3 install -U termcolor regex loguru pytz numpy pandas datar[pandas] polars tidypolars4sci matplotlib seaborn plotnine[all] plotly scipy statsmodels sympy cvxpy scikit-learn imblearn xgboost hdbscan mlxtend pyECLAT umap-learn[plot] pmdarima",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#vs-code-setup",
+    "href": "setup.html#vs-code-setup",
+    "title": "1  Install and setup",
+    "section": "1.2 VS code setup",
+    "text": "1.2 VS code setup\n\nSelect interpreter in vscode:\n\nCtrl+Shift+P\nPython: Select interpreter\nSelect the miniconda environment have created\n\nExtension:\n\nPython (Microsoft tick)\nPython Debugger (Microsoft tick)\nPylance (Microsoft tick)\nJupyter (all extensions that have Microsoft tick)\nR\nR Debugger\nR Syntax\nR Extension Pack (Yuki Ueda)\nExcel Viewer (MESCIUS): for .xlsx files and .csv files\nRainbow CSV (for easier to read .csv file)\nLive Preview (Microsoft tick): for preview .html file\n\nShorcut: (optional)\n\nSet clear terminal shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Terminal: Clear” =&gt; Ctrl + L\nSet run Python selected codes/lines shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Python: Run Selection/Line in Python Terminal” =&gt; Ctrl + Enter (Note: remember to remove other Ctrl+Enter related to “Python: Run…”)\nSet Trigger Parameter Hints shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Trigger Parameter Hints” =&gt; Shift + Tab\nSet Outdent Shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “outdent” =&gt; Ctrl + Tab (set this to avoid conflicting the “Trigger Parameter Hints”)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  }
+]

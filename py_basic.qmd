@@ -1,0 +1,255 @@
+# Python basic
+
+## Data type
+
+- Integer: 1,2,3,4
+
+- Float: 1.1
+
+- String: "Python"
+
+- Boolean: TRUE, FALSE
+
+- Complex: 1+2j
+
+### Function to define data type
+
+```{python}
+## Interger
+in1 = int(1)
+in2 = int(3.5)
+in3 = int("2")
+
+print(f'{in1} \n{in2} \n{in3}')
+```
+
+```{python}
+## Float
+fl1 = float(1)      
+fl2 = float(2.8)    
+fl3 = float("3")    
+fl4 = float("4.2")  
+fl5 = float(".2")   
+fl6 = float("-.51") 
+
+print(f'{fl1} \n{fl2} \n{fl3}\n{fl4}\n{fl5}\n{fl6}')
+```
+
+```{python}
+## String
+stri = str(4.2)  
+print(stri)
+```
+
+### Check datatype function
+
+```{python}
+## Check
+print(f'''
+{isinstance(in1,str)} 
+{isinstance(stri,int)}
+{isinstance(fl1,float)}
+'''
+)
+```
+
+```{python}
+## check to return data type
+print(f'''
+{type(in1)} 
+{type(stri)}
+{type(fl1)}
+''')  
+```
+
+### Sets and dictionary
+
+Using the curly bracket to define sets and dictionary
+
+- dictionary: seperate by a key-value pair
+
+```{python}
+### dictionary
+
+dictionary = {
+    "Mot":1,
+    "Hai":2,
+    "Ba":3,
+    "Bon":4
+    }
+
+print(f'''
+structure: {dictionary}
+type: {type(dictionary)}
+check items: {dictionary.items()}
+''')
+```
+
+```{python}
+### sets
+
+sets = {1,2,3,4}
+
+print(f'''
+structure: {sets}
+type: {type(sets)}
+''')
+```
+
+## Operators
+
+This some operators are different with R 
+
+```{python}
+a = 2
+b = 3
+```
+
+```{python}
+# a^b: a ** b
+print(f'"a^b":{a**b}')
+```
+
+```{python} 
+# a = a+b: a += b
+a+=b
+print(f'"a = a+b":{a}')
+```
+
+
+```{python}
+# a = a * b: a *= b
+a*=b
+print(f'"a = a*b":{a}')
+```
+
+
+```{python}
+# in
+a in [1,2]
+```
+
+
+```{python}
+# not in 
+a not in [1,2]
+```
+
+## Math library
+
+```{python}
+## import library math
+import math
+
+## square, power, pi number,floor
+print(f'''
+"square:"{math.sqrt(9)}
+"power:"{math.pow(2,3)}
+"pi:"{math.pi}
+"floor:"{math.floor(5.25)}
+''')
+```
+
+```{python}
+decimal, quotient = math.modf(3.5)
+
+print(f'''
+Decimal:{decimal}
+Quotient:{quotient}
+''')
+```
+
+### Generate random sample
+
+```{python}
+import random
+
+## set seed
+random.seed(42) 
+## draw a sample from normal distribution
+random.gauss(0,1)
+```
+
+## Play with string
+In Python, position start with 0. Positive value show the position from left to right, and the negative is from the right to left (but start with 1)
+
+```{python}
+name = "Nguyen hoc Python"
+print(name[0])
+print(name[-2])
+```
+
+```{python}
+print(len(name)) ## length of a vector
+name[len(name)-1] ## because position start with 0, so the last element = len - 1
+```
+
+```{python}
+print(name[0:6]) ## or name[:6]
+print(name[11:])
+```
+
+### Slicing
+
+```{python}
+## slice from start to end with step 
+strNumbers = "123456789"
+strOdd = strNumbers[0::2] 
+print(strOdd)
+```
+
+### Cleaning string data
+
+```{python}
+## cases transformation
+s1 = ' Hello World python '
+print(f'Remove case format:{s1.casefold()}.')
+## space removal
+print(f'Remove space from both side:{s1.strip()}.')
+print(f'Remove space from right side:{s1.rstrip()}.')
+print(f'Remove space from left side:{s1.lstrip()}.')
+```
+
+```{python}
+## specific character removal
+s3 = '---H--ello World---'
+
+k10 = s3.strip('-')     # 'Hello World' - remove '-' from both ends
+k11 = s3.lstrip('-')    # 'Hello World---' - remove '-' from left only
+k12 = s3.rstrip('-')    # '---Hello World' - remove '-' from right only
+
+print(f"Custom strip example: '{s3}' -> '{k10}'")
+
+print(f"Custom strip example: '{s3}' -> '{s3.replace('-','')}'")
+```
+
+```{python}
+## other example 
+s4 = ' ---H--ello World--- '
+
+cleaned_s4 = s4.strip().replace("-","")
+print(f"Custom strip example: '{s4}' -> '{cleaned_s4}'")
+```
+
+### Spliting and joining
+
+```{python}
+## spliting
+
+full_name = 'Arthur Conan Doyle'
+numbers = '12,13,14,15,16'
+
+print(full_name.split()) 
+print(numbers.split(',')) ## spliting by comma 
+print(numbers.split(',', maxsplit = 2)) ## split only 2 first elements
+```
+
+#### Split lines
+
+```{python}
+multiline = 'Line 1\nLine 2\rLine 3\r\nLine 4'
+
+print(multiline.splitlines())
+
+## pybasic file 10
+```

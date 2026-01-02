@@ -1,0 +1,48 @@
+# Install and setup
+- Install miniconda: google search miniconda3 download
+- Install vscode
+
+## Create an environment in miniconda
+- Search "annaconda prompt" in the computer
+- Create conda enviroment:
+    - conda create -n "environment_name" python=3.12 -y
+- Activate the environment:
+    - conda activate "environment_name"
+- Install libraries:
+   - pip3 install -U termcolor regex loguru pytz numpy pandas datar[pandas] polars tidypolars4sci matplotlib seaborn plotnine[all] plotly scipy statsmodels sympy cvxpy scikit-learn imblearn xgboost hdbscan mlxtend pyECLAT umap-learn[plot] pmdarima
+
+## VS code setup
+
+- Select interpreter in vscode:
+    - Ctrl+Shift+P
+    - Python: Select interpreter
+    - Select the miniconda environment have created
+
+- Extension:
+    - Python (Microsoft tick)
+    - Python Debugger (Microsoft tick)
+    - Pylance (Microsoft tick)
+    - Jupyter (all extensions that have Microsoft tick)
+    - R
+    - R Debugger
+    - R Syntax
+    - R Extension Pack (Yuki Ueda)
+    - Excel Viewer (MESCIUS): for .xlsx files and .csv files
+    - Rainbow CSV (for easier to read .csv file)
+    - Live Preview (Microsoft tick): for preview .html file
+
+- Shorcut: (optional)    
+    - Set clear terminal shortcut:
+    File -> Preferences -> Keyboard Shortcuts -> search "Terminal: Clear" => Ctrl + L
+    - Set run Python selected codes/lines shortcut:
+    File -> Preferences -> Keyboard Shortcuts -> search "Python: Run Selection/Line in Python Terminal" => Ctrl + Enter (Note: remember to remove other Ctrl+Enter related to "Python: Run...")
+    - Set Trigger Parameter Hints shortcut:
+    File -> Preferences -> Keyboard Shortcuts -> search "Trigger Parameter Hints" => Shift + Tab
+    - Set Outdent Shortcut:
+    File -> Preferences -> Keyboard Shortcuts -> search "outdent" => Ctrl + Tab
+    (set this to avoid conflicting the "Trigger Parameter Hints")
+
+
+
+
+

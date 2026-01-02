@@ -1,0 +1,132 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Python notebook",
+    "section": "",
+    "text": "Preface\nThis is an e-note book when Nguyen learn python for Data Science and Machine Learning",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "setup.html",
+    "href": "setup.html",
+    "title": "1  Install and setup",
+    "section": "",
+    "text": "1.1 Create an environment in miniconda",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#create-an-environment-in-miniconda",
+    "href": "setup.html#create-an-environment-in-miniconda",
+    "title": "1  Install and setup",
+    "section": "",
+    "text": "Search “annaconda prompt” in the computer\nCreate conda enviroment:\n\nconda create -n “environment_name” python=3.12 -y\n\nActivate the environment:\n\nconda activate “environment_name”\n\nInstall libraries:\n\npip3 install -U termcolor regex loguru pytz numpy pandas datar[pandas] polars tidypolars4sci matplotlib seaborn plotnine[all] plotly scipy statsmodels sympy cvxpy scikit-learn imblearn xgboost hdbscan mlxtend pyECLAT umap-learn[plot] pmdarima",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  },
+  {
+    "objectID": "setup.html#vs-code-setup",
+    "href": "setup.html#vs-code-setup",
+    "title": "1  Install and setup",
+    "section": "1.2 VS code setup",
+    "text": "1.2 VS code setup\n\nSelect interpreter in vscode:\n\nCtrl+Shift+P\nPython: Select interpreter\nSelect the miniconda environment have created\n\nExtension:\n\nPython (Microsoft tick)\nPython Debugger (Microsoft tick)\nPylance (Microsoft tick)\nJupyter (all extensions that have Microsoft tick)\nR\nR Debugger\nR Syntax\nR Extension Pack (Yuki Ueda)\nExcel Viewer (MESCIUS): for .xlsx files and .csv files\nRainbow CSV (for easier to read .csv file)\nLive Preview (Microsoft tick): for preview .html file\n\nShorcut: (optional)\n\nSet clear terminal shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Terminal: Clear” =&gt; Ctrl + L\nSet run Python selected codes/lines shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Python: Run Selection/Line in Python Terminal” =&gt; Ctrl + Enter (Note: remember to remove other Ctrl+Enter related to “Python: Run…”)\nSet Trigger Parameter Hints shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “Trigger Parameter Hints” =&gt; Shift + Tab\nSet Outdent Shortcut: File -&gt; Preferences -&gt; Keyboard Shortcuts -&gt; search “outdent” =&gt; Ctrl + Tab (set this to avoid conflicting the “Trigger Parameter Hints”)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Install and setup</span>"
+    ]
+  },
+  {
+    "objectID": "py_basic.html",
+    "href": "py_basic.html",
+    "title": "2  Python basic",
+    "section": "",
+    "text": "2.1 Data type",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Python basic</span>"
+    ]
+  },
+  {
+    "objectID": "py_basic.html#data-type",
+    "href": "py_basic.html#data-type",
+    "title": "2  Python basic",
+    "section": "",
+    "text": "Integer: 1,2,3,4\nFloat: 1.1\nString: “Python”\nBoolean: TRUE, FALSE\nComplex: 1+2j\n\n\n2.1.1 Function to define data type\n\n## Interger\nin1 = int(1)\nin2 = int(3.5)\nin3 = int(\"2\")\n\nprint(f'{in1} \\n{in2} \\n{in3}')\n\n1 \n3 \n2\n\n\n\n## Float\nfl1 = float(1)      \nfl2 = float(2.8)    \nfl3 = float(\"3\")    \nfl4 = float(\"4.2\")  \nfl5 = float(\".2\")   \nfl6 = float(\"-.51\") \n\nprint(f'{fl1} \\n{fl2} \\n{fl3}\\n{fl4}\\n{fl5}\\n{fl6}')\n\n1.0 \n2.8 \n3.0\n4.2\n0.2\n-0.51\n\n\n\n## String\nstri = str(4.2)  \nprint(stri)\n\n4.2\n\n\n\n\n2.1.2 Check datatype function\n\n## Check\nprint(f'''\n{isinstance(in1,str)} \n{isinstance(stri,int)}\n{isinstance(fl1,float)}\n'''\n)\n\n\nFalse \nFalse\nTrue\n\n\n\n\n## check to return data type\nprint(f'''\n{type(in1)} \n{type(stri)}\n{type(fl1)}\n''')  \n\n\n&lt;class 'int'&gt; \n&lt;class 'str'&gt;\n&lt;class 'float'&gt;\n\n\n\n\n\n2.1.3 Sets and dictionary\nUsing the curly bracket to define sets and dictionary\n\ndictionary: seperate by a key-value pair\n\n\n### dictionary\n\ndictionary = {\n    \"Mot\":1,\n    \"Hai\":2,\n    \"Ba\":3,\n    \"Bon\":4\n    }\n\nprint(f'''\nstructure: {dictionary}\ntype: {type(dictionary)}\ncheck items: {dictionary.items()}\n''')\n\n\nstructure: {'Mot': 1, 'Hai': 2, 'Ba': 3, 'Bon': 4}\ntype: &lt;class 'dict'&gt;\ncheck items: dict_items([('Mot', 1), ('Hai', 2), ('Ba', 3), ('Bon', 4)])\n\n\n\n\n### sets\n\nsets = {1,2,3,4}\n\nprint(f'''\nstructure: {sets}\ntype: {type(sets)}\n''')\n\n\nstructure: {1, 2, 3, 4}\ntype: &lt;class 'set'&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Python basic</span>"
+    ]
+  },
+  {
+    "objectID": "py_basic.html#operators",
+    "href": "py_basic.html#operators",
+    "title": "2  Python basic",
+    "section": "2.2 Operators",
+    "text": "2.2 Operators\nThis some operators are different with R\n\na = 2\nb = 3\n\n\n# a^b: a ** b\nprint(f'\"a^b\":{a**b}')\n\n\"a^b\":8\n\n\n\n# a = a+b: a += b\na+=b\nprint(f'\"a = a+b\":{a}')\n\n\"a = a+b\":5\n\n\n\n# a = a * b: a *= b\na*=b\nprint(f'\"a = a*b\":{a}')\n\n\"a = a*b\":15\n\n\n\n# in\na in [1,2]\n\nFalse\n\n\n\n# not in \na not in [1,2]\n\nTrue",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Python basic</span>"
+    ]
+  },
+  {
+    "objectID": "py_basic.html#math-library",
+    "href": "py_basic.html#math-library",
+    "title": "2  Python basic",
+    "section": "2.3 Math library",
+    "text": "2.3 Math library\n\n## import library math\nimport math\n\n## square, power, pi number,floor\nprint(f'''\n\"square:\"{math.sqrt(9)}\n\"power:\"{math.pow(2,3)}\n\"pi:\"{math.pi}\n\"floor:\"{math.floor(5.25)}\n''')\n\n\n\"square:\"3.0\n\"power:\"8.0\n\"pi:\"3.141592653589793\n\"floor:\"5\n\n\n\n\ndecimal, quotient = math.modf(3.5)\n\nprint(f'''\nDecimal:{decimal}\nQuotient:{quotient}\n''')\n\n\nDecimal:0.5\nQuotient:3.0\n\n\n\n\n2.3.1 Generate random sample\n\nimport random\n\n## set seed\nrandom.seed(42) \n## draw a sample from normal distribution\nrandom.gauss(0,1)\n\n-0.14409032957792836",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Python basic</span>"
+    ]
+  },
+  {
+    "objectID": "py_basic.html#play-with-string",
+    "href": "py_basic.html#play-with-string",
+    "title": "2  Python basic",
+    "section": "2.4 Play with string",
+    "text": "2.4 Play with string\nIn Python, position start with 0. Positive value show the position from left to right, and the negative is from the right to left (but start with 1)\n\nname = \"Nguyen hoc Python\"\nprint(name[0])\nprint(name[-2])\n\nN\no\n\n\n\nprint(len(name)) ## length of a vector\nname[len(name)-1] ## because position start with 0, so the last element = len - 1\n\n17\n\n\n'n'\n\n\n\nprint(name[0:6]) ## or name[:6]\nprint(name[11:])\n\nNguyen\nPython\n\n\n\n2.4.1 Slicing\n\n## slice from start to end with step \nstrNumbers = \"123456789\"\nstrOdd = strNumbers[0::2] \nprint(strOdd)\n\n13579\n\n\n\n\n2.4.2 Cleaning string data\n\n## cases transformation\ns1 = ' Hello World python '\nprint(f'Remove case format:{s1.casefold()}.')\n## space removal\nprint(f'Remove space from both side:{s1.strip()}.')\nprint(f'Remove space from right side:{s1.rstrip()}.')\nprint(f'Remove space from left side:{s1.lstrip()}.')\n\nRemove case format: hello world python .\nRemove space from both side:Hello World python.\nRemove space from right side: Hello World python.\nRemove space from left side:Hello World python .\n\n\n\n## specific character removal\ns3 = '---H--ello World---'\n\nk10 = s3.strip('-')     # 'Hello World' - remove '-' from both ends\nk11 = s3.lstrip('-')    # 'Hello World---' - remove '-' from left only\nk12 = s3.rstrip('-')    # '---Hello World' - remove '-' from right only\n\nprint(f\"Custom strip example: '{s3}' -&gt; '{k10}'\")\n\nprint(f\"Custom strip example: '{s3}' -&gt; '{s3.replace('-','')}'\")\n\nCustom strip example: '---H--ello World---' -&gt; 'H--ello World'\nCustom strip example: '---H--ello World---' -&gt; 'Hello World'\n\n\n\n## other example \ns4 = ' ---H--ello World--- '\n\ncleaned_s4 = s4.strip().replace(\"-\",\"\")\nprint(f\"Custom strip example: '{s4}' -&gt; '{cleaned_s4}'\")\n\nCustom strip example: ' ---H--ello World--- ' -&gt; 'Hello World'\n\n\n\n\n2.4.3 Spliting and joining\n\n## spliting\n\nfull_name = 'Arthur Conan Doyle'\nnumbers = '12,13,14,15,16'\n\nprint(full_name.split()) \nprint(numbers.split(',')) ## spliting by comma \nprint(numbers.split(',', maxsplit = 2)) ## split only 2 first elements\n\n['Arthur', 'Conan', 'Doyle']\n['12', '13', '14', '15', '16']\n['12', '13', '14,15,16']\n\n\n\n2.4.3.1 Split lines\n\nmultiline = 'Line 1\\nLine 2\\rLine 3\\r\\nLine 4'\n\nprint(multiline.splitlines())\n\n## pybasic file 10\n\n['Line 1', 'Line 2', 'Line 3', 'Line 4']",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Python basic</span>"
+    ]
+  },
+  {
+    "objectID": "mathematic.html",
+    "href": "mathematic.html",
+    "title": "3  Mathematic",
+    "section": "",
+    "text": "3.1 Linear algebra",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Mathematic</span>"
+    ]
+  },
+  {
+    "objectID": "mathematic.html#vector-and-matrix",
+    "href": "mathematic.html#vector-and-matrix",
+    "title": "3  Mathematic",
+    "section": "3.2 Vector and matrix",
+    "text": "3.2 Vector and matrix\n\n3.2.1 Add and subtracting\nVector\n\\[\n\\begin{aligned}\na &= [a_1,a_2,...,a_n] \\\\\nb &= [b_1,b_2,...,b_n] \\\\\nc &= a + b \\\\\nc_i &= a_i + b_i\n\\end{aligned}\n\\]\nMatrix\n\\[\n\\begin{aligned}\nA &= \\begin{Bmatrix}\na_{11} & a_{21} & ... & a_{ij}\\\\\na_{12} & a_{22} & ... & a_{ij}\\\\\na_{ij} & a_{ij} & ... & a_{ij}\n\\end{Bmatrix}\\\\\nB &= \\begin{Bmatrix}\nb_{11} & b_{21} & ... & b_{ij}\\\\\nb_{12} & b_{22} & ... & b_{ij}\\\\\nb_{ij} & b_{ij} & ... & b_{ij}\n\\end{Bmatrix}\\\\\nC &= A + B \\\\\nc_{i,j} &= a_{i,j}+b_{i,j}\n\\end{aligned}\n\\]\n\nimport numpy as np\n### add/subtract vectors\na = np.array([1,3])\nb = np.array([4,2])\nprint(a)\nprint(b)\na + b\n\n[1 3]\n[4 2]\n\n\narray([5, 5])\n\n\n\n## add/subtract matrix\nA = np.matrix([[1,2],\n               [3,4]])\nB = np.matrix([[4,3],\n               [2,1]])\nA + B\n\nmatrix([[5, 5],\n        [5, 5]])\n\n\n\n## broastcasting: add a matrix to a vector = add each element i of vector to column i of matrix\nprint(A)\nprint(a)\nA + a + 1\n\n[[1 2]\n [3 4]]\n[1 3]\n\n\nmatrix([[3, 6],\n        [5, 8]])\n\n\n\n\n3.2.2 Mutiplication\nTwo vectors/matrices can be multiplied if number of columns in first matrix = number of rows in second matrix. Then select column i of 1st matrix and rows i of 2nd matrix then multiple two vectors\n\\[\nc_{i,j} = \\sum_{k}a_{i,k}b_{k,j}\n\\]\n\nA = np.matrix([[3,1],\n               [2,1]])\n\nB = np.matrix([[1,2],\n               [3,1]])\nprint(f'''\n\"A:\"\\n{A}\\n\n\"B:\"\\n{B}\\n\n\"B*A:\"\\n{B*A}\\n\n\"A*B:\"\\n{A*B}\\n\n''')\n\n\n\"A:\"\n[[3 1]\n [2 1]]\n\n\"B:\"\n[[1 2]\n [3 1]]\n\n\"B*A:\"\n[[ 7  3]\n [11  4]]\n\n\"A*B:\"\n[[6 7]\n [5 5]]\n\n\n\n\n\n\n3.2.3 Transpose matrix\n\n## transpose matrix\nprint(A)\nprint(A.T)\nprint((A*B).T == B.T*A.T)\nprint((A*B).T == A.T*B.T) \n\n[[3 1]\n [2 1]]\n[[3 2]\n [1 1]]\n[[ True  True]\n [ True  True]]\n[[False False]\n [False False]]\n\n\n\n\n3.2.4 Inner and outer product\n\n### inner product = dot product\na.T@b\n### outer product = rank 1 matrix\na.T*b\nb.T*a\n\narray([4, 6])\n\n\n\n\n3.2.5 Identity and inverse matrices\n\nIndentity matrix = a matrix does not change the vector multiply with it. Denote as \\(I_N \\in \\mathcal{R}^{N \\times N}\\)\n\n\\[\n\\forall_{x \\in \\mathcal{R}^N} : I_{N}x = x\n\\]\n\nI = np.diag([1,1,1])\na = np.array([3,4,1])\nprint(I)\nprint(a)\nI@a\n\n[[1 0 0]\n [0 1 0]\n [0 0 1]]\n[3 4 1]\n\n\narray([3, 4, 1])\n\n\n\nInverse matrix: obtain using Gauss elimination\n\nThe matrix inverse \\(A^{-1}\\) of square matrix \\(A \\in \\mathcal{R}^{N \\times N}\\) is defined by\n\\[\nA^{-1}A = I_{N}\n\\]\nThis allow solving the linear systems of the form \\(Ax = b\\)\n\\[\n\\begin{aligned}\nAx &= b \\\\\nA^{-1}Ax &= A^{-1}b \\\\\nI_N x &= A^{-1}b \\\\\nx &= A^{-1}b\n\\end{aligned}\n\\]\nRemark: This is only possible if \\(A^{-1}\\) exist (has full rank)\n\nA = np.matrix([[1,1],[2,0]])\nprint(A)\nprint(np.linalg.inv(A)) # get inverse matrix\nnp.linalg.inv(A)@A ## have indentity matrix\n\n[[1 1]\n [2 0]]\n[[ 0.   0.5]\n [ 1.  -0.5]]\n\n\nmatrix([[1., 0.],\n        [0., 1.]])\n\n\nSolve linear system \\(x = A^{-1}b\\)\n\nb = np.array([2,1])\nnp.linalg.inv(A)@b\n\nmatrix([[0.5, 1.5]])",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Mathematic</span>"
+    ]
+  },
+  {
+    "objectID": "mathematic.html#linear-dependence-and-span",
+    "href": "mathematic.html#linear-dependence-and-span",
+    "title": "3  Mathematic",
+    "section": "3.3 Linear Dependence and Span",
+    "text": "3.3 Linear Dependence and Span\nThe span of a set of vectors is the set of all points obtained by linear combination \\[\n\\begin{pmatrix}1&1\\\\2&0\\end{pmatrix} \\begin{pmatrix}3\\\\2\\end{pmatrix} = 3 \\begin{pmatrix}1\\\\2\\end{pmatrix}\n+ 2 \\begin{pmatrix}1\\\\0\\end{pmatrix} = \\begin{pmatrix}3\\\\6\\end{pmatrix} \\begin{pmatrix}2\\\\0\\end{pmatrix}\n= \\begin{pmatrix}5\\\\6\\end{pmatrix}\n\\]\n\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nA = np.matrix([[1,1],[2,0]])\nx = np.array([3,2])\nprint(A@x)\n\n[[5 6]]\n\n\n\n## plot\n\nb = np.array(A@x).flatten()\nA1 = np.array(A[:, 0]).flatten()   \nA2 = np.array(A[:, 1]).flatten()   \n\n\nplt.arrow(0, 0, A1[0], A1[1], \n          head_width=0.1,color='red')\nplt.arrow(0, 0, A2[0], A2[1], \n          head_width=0.1,color='blue')\nplt.plot([0,A1[0]*x[0]], [0,A1[1]*x[0]],\n         linestyle = \"dashed\",color='red')\nplt.plot([3,5], [6,6],\n         linestyle = \"dashed\",color='black')\nplt.plot([2,5], [0,6],\n         linestyle = \"dashed\",color='black')\nplt.plot([0,A2[0]*x[1]], [0,A2[1]*x[1]],\n         linestyle = \"dashed\",color='blue')\nplt.arrow(0, 0, b[0], b[1], \n          head_width=0.1,color='black')\nplt.axhline(0, color='black', linewidth=0.5)\nplt.axvline(0, color='black', linewidth=0.5)\nplt.xticks(np.arange(0, 11, 1))\nplt.yticks(np.arange(0, 11, 1))\nplt.xlim(-1, 7)\nplt.ylim(-1, 7)\nplt.grid(True)\nplt.show()",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Mathematic</span>"
+    ]
+  },
+  {
+    "objectID": "mathematic.html#linear-algebra",
+    "href": "mathematic.html#linear-algebra",
+    "title": "3  Mathematic",
+    "section": "",
+    "text": "3.1.1 Singular and non-singular matrix\nA linear system has unique solution is called non-singular\nA linear system has no solution or infinite solution is called singular\nA linear system can be wrote as a matrix:\n\\[\n\\begin{aligned}\na + b + c = 0\\\\\na + 2b + c = 0\\\\\na + b + 3c = 0\\\\\n\\end{aligned}\n\\]\n\\[\n\\begin{pmatrix}\n1 & 1 & 1 \\\\\n1 & 2 & 1 \\\\\n1 & 1 & 3\n\\end{pmatrix}\n\\begin{pmatrix}\na \\\\ b \\\\ c\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n0 \\\\ 0 \\\\ 0\n\\end{pmatrix}\n\\]\n\n\n3.1.2 Linear dependence\nIf a row of matrix have the linear relationship with other row in the linear system we call rows are linearly dependent, for example\n\\[\n\\begin{pmatrix}\n1 & 0 & 0 \\\\\n0 & 1 & 0 \\\\\n1 & 1 & 0\n\\end{pmatrix}\n\\]\nRow 1 + Row 2 = Row 3\nRow 3 depends on rows 1 and 2\nRows are linearly dependent\n\n\n\n\n\n\nNote\n\n\n\nSo the non-singular linear system is independent, and the singular linear system is independent\n\n\n\n\n3.1.3 Determinant\n\n2x2 matrix\n\\[\n\\begin{pmatrix}\na & c \\\\\nb & d  \n\\end{pmatrix}\n\\]\nThe determinant of a matrix equal \\(det = a.d - b.c\\)\nCaculate determinant in python\n\nimport numpy as np\na = np.array([[1,2],[3,4]])\nprint(f'matrix a: \\n {a}')\nprint(f'determinant of a = {np.linalg.det(a)}')\n\nmatrix a: \n [[1 2]\n [3 4]]\ndeterminant of a = -2.0000000000000004\n\n\n\n\n3x3 matrix\nA figure below show how to calculate determinant for 3x3 matrix. In the following code, I show how to reshape a vector to a 3x3 matrix and calculate the determinant.\n\n\n## create vector b\nb = np.array([1,1,1,1,2,1,1,1,2])\n## reshape to 3x3 matrix\nm_b = np.reshape(b,shape=(3,3))\n## calculate determinant\nd_b = np.linalg.det(m_b)\n\nprint(f'vector b: {b}')\nprint(f'b after being reshaped to 3x3 matrix: \\n {m_b}')\nprint(f'determinant of b={d_b}')\n\nvector b: [1 1 1 1 2 1 1 1 2]\nb after being reshaped to 3x3 matrix: \n [[1 1 1]\n [1 2 1]\n [1 1 2]]\ndeterminant of b=1.0\n\n\n\n\n\n\n\n\nNote\n\n\n\nThe non-singular matrix have the deminant \\(\\neq 0\\), and the singular matrix have the deminant \\(= 0\\)\n\n\n\n\n\n3.1.4 Diagonals\nMain diagonal: Consists of elements \\((a_{ij})\\) where the row index equals the column index \\((i=j)\\). It runs from the top-left to the bottom-right corner.\n\\[\n\\begin{pmatrix}\na_{ij} & * & *\\\\\n* & a_{ij} & *\\\\\n* & * & a_{ij}\n\\end{pmatrix}\n\\]\nIf a matrix have the value below the main diagonal \\(= 0\\), the determinant = times of main diagonal elements\n\\[\n\\begin{pmatrix}\na_{ij} & * & *\\\\\n0 & a_{ij} & *\\\\\n0 & 0 & a_{ij}\n\\end{pmatrix}\n\\]\n\nm = np.array([[1,1,1],[0,2,2],[0,0,3]])\nprint(f'matrix m: \\n {m}')\nprint(f'determinant of m = {np.linalg.det(m)} = 1x2x3')\n\nmatrix m: \n [[1 1 1]\n [0 2 2]\n [0 0 3]]\ndeterminant of m = 6.0 = 1x2x3\n\n\nIf a matrix have 0 value in the main diagonal, the determinant = 0\n\\[\n\\begin{pmatrix}\na_{ij} & * & *\\\\\n0 & a_{ij} & *\\\\\n0 & 0 & 0\n\\end{pmatrix}\n\\]\n\nm = np.array([[1,1,1],[0,2,2],[0,0,0]])\nprint(f'matrix m: \\n {m}')\nprint(f'determinant of m = {np.linalg.det(m)}')\n\nmatrix m: \n [[1 1 1]\n [0 2 2]\n [0 0 0]]\ndeterminant of m = 0.0",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Mathematic</span>"
+    ]
+  }
+]
