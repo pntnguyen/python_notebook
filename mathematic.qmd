@@ -481,208 +481,223 @@ Numpy code below show how to generate indentity matrix with n is the number of r
 np.identity(n = 4,dtype=int)
 ```
 
-## Vector and matrix
+### Vector
 
-### Add and subtracting 
-
-Vector
-
-$$
-\begin{aligned}
-a &= [a_1,a_2,...,a_n] \\
-b &= [b_1,b_2,...,b_n] \\
-c &= a + b \\
-c_i &= a_i + b_i 
-\end{aligned}
-$$
-
-Matrix
-
-$$
-\begin{aligned}
-A &= \begin{Bmatrix}
-a_{11} & a_{21} & ... & a_{ij}\\
-a_{12} & a_{22} & ... & a_{ij}\\
-a_{ij} & a_{ij} & ... & a_{ij}
-\end{Bmatrix}\\
-B &= \begin{Bmatrix}
-b_{11} & b_{21} & ... & b_{ij}\\
-b_{12} & b_{22} & ... & b_{ij}\\
-b_{ij} & b_{ij} & ... & b_{ij}
-\end{Bmatrix}\\
-C &= A + B \\
-c_{i,j} &= a_{i,j}+b_{i,j}
-\end{aligned}
-$$
-
-
+#### Visualization of a vector
 
 ```{python}
-import numpy as np
-### add/subtract vectors
-a = np.array([1,3])
-b = np.array([4,2])
-print(a)
-print(b)
-a + b
-```
-
-```{python}
-## add/subtract matrix
-A = np.matrix([[1,2],
-               [3,4]])
-B = np.matrix([[4,3],
-               [2,1]])
-A + B
-```
-
-```{python}
-## broastcasting: add a matrix to a vector = add each element i of vector to column i of matrix
-print(A)
-print(a)
-A + a + 1
-```
-
-### Mutiplication
-
-Two vectors/matrices can be multiplied if number of columns in first matrix = number of rows in second matrix. Then select column i of 1st matrix and rows i of 2nd matrix then multiple two vectors
-
-$$
-c_{i,j} = \sum_{k}a_{i,k}b_{k,j} 
-$$
-
-```{python}
-A = np.matrix([[3,1],
-               [2,1]])
-
-B = np.matrix([[1,2],
-               [3,1]])
-print(f'''
-"A:"\n{A}\n
-"B:"\n{B}\n
-"B*A:"\n{B*A}\n
-"A*B:"\n{A*B}\n
-''')
-```
-
-### Transpose matrix
-
-```{python}
-## transpose matrix
-print(A)
-print(A.T)
-print((A*B).T == B.T*A.T)
-print((A*B).T == A.T*B.T) 
-```
-
-### Inner and outer product
-
-```{python}
-### inner product = dot product
-a.T@b
-### outer product = rank 1 matrix
-a.T*b
-b.T*a
-```
-
-### Identity and inverse matrices
-
-- Indentity matrix = a matrix does not change the vector multiply with it. Denote as $I_N \in \mathcal{R}^{N \times N}$
-
-$$
-\forall_{x \in \mathcal{R}^N} : I_{N}x = x
-$$
-
-```{python}
-I = np.diag([1,1,1])
-a = np.array([3,4,1])
-print(I)
-print(a)
-I@a
-```
-
-- Inverse matrix: obtain using Gauss elimination
-
-The matrix inverse $A^{-1}$ of square matrix $A \in \mathcal{R}^{N \times N}$ is defined by
-
-$$
-A^{-1}A = I_{N}
-$$
-
-This allow solving the linear systems of the form $Ax = b$
-
-$$
-\begin{aligned}
-Ax &= b \\ 
-A^{-1}Ax &= A^{-1}b \\
-I_N x &= A^{-1}b \\ 
-x &= A^{-1}b
-\end{aligned}
-$$
-
-Remark: This is only possible if $A^{-1}$ exist (has full rank)
-
-
-```{python}
-A = np.matrix([[1,1],[2,0]])
-print(A)
-print(np.linalg.inv(A)) # get inverse matrix
-np.linalg.inv(A)@A ## have indentity matrix
-```
-
-Solve linear system $x = A^{-1}b$
-
-```{python}
-b = np.array([2,1])
-np.linalg.inv(A)@b
-```
-
-## Linear Dependence and Span
-
-The span of a set of vectors is the set of all points obtained by linear combination
-$$
-\begin{pmatrix}1&1\\2&0\end{pmatrix} \begin{pmatrix}3\\2\end{pmatrix} = 3 \begin{pmatrix}1\\2\end{pmatrix}
-+ 2 \begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}3\\6\end{pmatrix} \begin{pmatrix}2\\0\end{pmatrix}
-= \begin{pmatrix}5\\6\end{pmatrix} 
-$$
-
-```{python}
-import numpy as np
 import matplotlib.pyplot as plt
 
-A = np.matrix([[1,1],[2,0]])
-x = np.array([3,2])
-print(A@x)
+def plot_vectors(list_v, list_label, list_color):
+    _, ax = plt.subplots(figsize=(5, 5))
+    ax.tick_params(axis='x', labelsize=10)
+    ax.tick_params(axis='y', labelsize=10)
+    ax.set_xticks(np.arange(-10, 10))
+    ax.set_yticks(np.arange(-10, 10))
+    ax.axhline(0, color='black', linewidth=1.5)
+    ax.axvline(0, color='black', linewidth=1.5)
+    
+    plt.axis([-10, 10, -10, 10])
+    for i, v in enumerate(list_v):
+        sgn = 0.4 * np.array([[1] if i==0 else [i] for i in np.sign(v)])
+        plt.quiver(v[0], v[1], color=list_color[i], angles='xy', scale_units='xy', scale=1)
+        ax.text(v[0]-0.2+sgn[0], v[1]-0.2+sgn[1], list_label[i], fontsize=14, color=list_color[i])
+
+    plt.grid()
+    plt.gca().set_aspect("equal")
+    plt.show()
+```
+
+Visualization of vector v = [1,3]
+
+```{python}
+v = np.array([[1],[3]])
+# Arguments: list of vectors as NumPy arrays, labels, colors.
+plot_vectors([v], [f"$v$"], ["black"])
+```
+
+#### Norms of vector 
+
+It is a nonnegative number that describes the size of the vector. Norm of vector can be calculated by:
+
+- L1: sum of the absolute values of its components (Manhattan norm)
+
+- L2: apply pythagorean Theorem (Euclidean norm)
+
+By default, when you specify the norm of the vector, that is L-2 norm
+
+$$
+\begin{aligned}
+L1 - norm &= |(a,b)|_1 = |a| + |b| \\
+L2 - norm &= |(a,b)|_2 = \sqrt{a^2 + b ^2}
+\end{aligned}
+$$
+
+```{python}
+v = np.array([[4],[3]])
+np.linalg.norm(v)
+```
+
+#### Angle of a vector
+
+```{python}
+from matplotlib.patches import Arc
+
+def plot_vectors2(list_v, list_label, list_color):
+    _, ax = plt.subplots(figsize=(5, 5))
+    ax.set_xticks(np.arange(-10, 11))
+    ax.set_yticks(np.arange(-10, 11))
+    ax.axhline(0, color='black', linewidth=1.5)
+    ax.axvline(0, color='black', linewidth=1.5)
+    ax.set_xlim(-10, 10)
+    ax.set_ylim(-10, 10)
+
+    for i, v in enumerate(list_v):
+        x, y = v
+
+        # Draw vector
+        ax.quiver(0, 0, x, y,
+                  color=list_color[i],
+                  angles='xy',
+                  scale_units='xy',
+                  scale=1)
+
+        # Label vector
+        ax.text(x * 1.05, y * 1.05, list_label[i],
+                fontsize=14, color=list_color[i])
+
+        # Angle with x-axis
+        theta = np.degrees(np.arctan2(y, x))
+
+        # Draw angle arc
+        arc = Arc((0, 0),
+                  width=2, height=2,
+                  angle=0,
+                  theta1=0,
+                  theta2=theta,
+                  color=list_color[i],
+                  linewidth=2)
+        ax.add_patch(arc)
+
+        # Place theta label
+        theta_rad = np.radians(theta / 2)
+        ax.text(0.9 * np.cos(theta_rad),
+                0.9 * np.sin(theta_rad),
+                r"$\theta$",
+                fontsize=14,
+                color=list_color[i])
+
+    ax.grid()
+    ax.set_aspect("equal")
+    plt.show()
 ```
 
 ```{python}
-## plot
-
-b = np.array(A@x).flatten()
-A1 = np.array(A[:, 0]).flatten()   
-A2 = np.array(A[:, 1]).flatten()   
-
-
-plt.arrow(0, 0, A1[0], A1[1], 
-          head_width=0.1,color='red')
-plt.arrow(0, 0, A2[0], A2[1], 
-          head_width=0.1,color='blue')
-plt.plot([0,A1[0]*x[0]], [0,A1[1]*x[0]],
-         linestyle = "dashed",color='red')
-plt.plot([3,5], [6,6],
-         linestyle = "dashed",color='black')
-plt.plot([2,5], [0,6],
-         linestyle = "dashed",color='black')
-plt.plot([0,A2[0]*x[1]], [0,A2[1]*x[1]],
-         linestyle = "dashed",color='blue')
-plt.arrow(0, 0, b[0], b[1], 
-          head_width=0.1,color='black')
-plt.axhline(0, color='black', linewidth=0.5)
-plt.axvline(0, color='black', linewidth=0.5)
-plt.xticks(np.arange(0, 11, 1))
-plt.yticks(np.arange(0, 11, 1))
-plt.xlim(-1, 7)
-plt.ylim(-1, 7)
-plt.grid(True)
-plt.show()
+plot_vectors2(
+    list_v=[np.array([4, 3])],
+    list_label=[r"$\vec{v}$"],
+    list_color=["blue"]
+)
 ```
+$$
+\begin{aligned}
+tan(\theta) = \frac{3}{4} \\
+\theta = arctan(\frac{3}{4}) = 0.64 = 36.87^{\circ}
+\end{aligned}
+$$
+
+#### Scalar multiplication
+
+Scalar multiplication of a vector $\mathcal{v} = [v_1 \ v_2 \ ... \ v_n]^T \in \mathbb{R}^n$ by a scalar $k$ is a vector $kv = [kv_1 \ kv_2 \ ... \ kv_n]^T$. (element by element multiplication). If  $k > 0$ , then  $kv$ is a vector pointing in the same direction as $v$ and it is $k$ times as long as $v$. If  $k = 0$ , then  $kv$ is a zero vector. If $k<0$, vector $kv$ will be pointing in the opposite direction.
+
+```{python}
+plot_vectors([v, 2*v, -2*v], [f"$v$", f"$2v$", f"$-2v$"], ["black", "green", "blue"])
+```
+
+The green line shows vector v = (4,3) multiply scalar 2, while the blue shows vector v = (4,3) multiply scalar -2.
+
+#### Sum of vectors
+
+Sum of vectors (vector addition) can be performed by adding the corresponding components of the vectors
+
+$$
+\begin{aligned}
+\mathcal{v} &= [v_1 \ v_2 \ ... \ v_n]^T \in \mathbb{R}^n \\
+\mathcal{w} &= [w_1 \ w_2 \ ... \ W_n]^T \in \mathbb{R}^n \\
+\mathcal{v + w} &= [v_1 + w_1 \ v_2 + w_2 \ ... \ v_n + w_n]^T 
+\end{aligned}
+$$
+
+```{python}
+v = np.array([[1],[3]])
+w = np.array([[4],[-1]])
+
+plot_vectors([v, w, v + w], [f"$v$", f"$w$", f"$v + w$"], ["black", "black", "red"])
+```
+
+#### Dot product
+
+The dot product (or scalar product) is an algebraic operation that takes two vectors $\mathcal{x} = [x_1 \ x_2 \ ... \ x_n]^T \in \mathbb{R}^n$ and $\mathcal{y} = [y_1 \ y_2 \ ... \ y_n]^T \in \mathbb{R}^n$ and return a **scalar**. The dot product can be represented with a dot operator  $x \cdot y$ and defined as:
+
+$$
+x \cdot y = \sum_{i=1}^{n} x_i y_i = x_1 y_1 + x_2 y_2 + ... + x_n y_n
+$$
+
+```{python}
+x = np.array([1, -2, -5])
+y = np.array([4, 3, -1])
+print(f'dot product by numpy:{np.dot(x,y)}')
+print(f'dot product by base:{x @ y}')
+```
+
+The dot product of any two **orthogonal** vectors must be zero, because in Euclidean space, a a Euclidean vector has both magnitude and direction. The dot product of two vectors x and y is defined by:
+
+$$
+x \cdot y = |x| |y| cos(theta)
+$$
+
+Where $\theta$ is the angle between two vectors
+
+```{python}
+v = np.array([-1,3])
+w = np.array([6,2])
+
+plot_vectors([v, w], [f"$v$", f"$w$"], ["black", "red"])
+```
+
+and when two vectors are orthogonal, $theta = 90^{\circ} \rightarrow cos(90^{\circ}) = 0$
+
+```{python}
+np.dot(v,w)
+```
+
+#### Multiplying a matrix by a vector
+
+We have a matrix and want to multiply it by a vector $a = [1,2,3]$. We select row i of a matrix and dot product with a vector, then we have the scalar at the position i of the vector result
+
+$$
+M =
+\begin{pmatrix}
+1 & 1 & 1 \\
+1 & 2 & 1 \\
+1 & 1 & 2 \\
+\end{pmatrix}
+$$
+
+- Take first row of matrix M = [1,1,1] multiple with a = [1,2,3], dot product is 1x1+1x2+1x3 = 6
+
+- Take second row of matrix M = [1,2,1] multiple with a = [1,2,3], dot product is 1x1+2x2+1x3 = 8
+
+- Take third row of matrix M = [1,1,2] multiple with a = [1,2,3], dot product is 1x1+1x2+2x3 = 9
+
+and the result vector is $M \times a$ = [6,8,9]
+
+```{python}
+M = np.array([1,1,1,1,2,1,1,1,2])
+M = np.reshape(M,(3,3))
+a = np.array([1,2,3])
+print(f'matrix M: \n {M}')
+print(f'vector a: \n {a}')
+print(f'M x a: \n {M@a}')
+```
+

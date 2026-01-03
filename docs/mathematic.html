@@ -221,16 +221,17 @@ window.Quarto = {
   <li><a href="#gaussian-elimination-algorithm" id="toc-gaussian-elimination-algorithm" class="nav-link" data-scroll-target="#gaussian-elimination-algorithm"><span class="header-section-number">3.1.8</span> Gaussian elimination algorithm</a></li>
   <li><a href="#back-subtitution" id="toc-back-subtitution" class="nav-link" data-scroll-target="#back-subtitution"><span class="header-section-number">3.1.9</span> Back subtitution</a></li>
   <li><a href="#identity-matrix" id="toc-identity-matrix" class="nav-link" data-scroll-target="#identity-matrix"><span class="header-section-number">3.1.10</span> Identity matrix</a></li>
+  <li><a href="#vector" id="toc-vector" class="nav-link" data-scroll-target="#vector"><span class="header-section-number">3.1.11</span> Vector</a>
+  <ul class="collapse">
+  <li><a href="#visualization-of-a-vector" id="toc-visualization-of-a-vector" class="nav-link" data-scroll-target="#visualization-of-a-vector"><span class="header-section-number">3.1.11.1</span> Visualization of a vector</a></li>
+  <li><a href="#norms-of-vector" id="toc-norms-of-vector" class="nav-link" data-scroll-target="#norms-of-vector"><span class="header-section-number">3.1.11.2</span> Norms of vector</a></li>
+  <li><a href="#angle-of-a-vector" id="toc-angle-of-a-vector" class="nav-link" data-scroll-target="#angle-of-a-vector"><span class="header-section-number">3.1.11.3</span> Angle of a vector</a></li>
+  <li><a href="#scalar-multiplication" id="toc-scalar-multiplication" class="nav-link" data-scroll-target="#scalar-multiplication"><span class="header-section-number">3.1.11.4</span> Scalar multiplication</a></li>
+  <li><a href="#sum-of-vectors" id="toc-sum-of-vectors" class="nav-link" data-scroll-target="#sum-of-vectors"><span class="header-section-number">3.1.11.5</span> Sum of vectors</a></li>
+  <li><a href="#dot-product" id="toc-dot-product" class="nav-link" data-scroll-target="#dot-product"><span class="header-section-number">3.1.11.6</span> Dot product</a></li>
+  <li><a href="#multiplying-a-matrix-by-a-vector" id="toc-multiplying-a-matrix-by-a-vector" class="nav-link" data-scroll-target="#multiplying-a-matrix-by-a-vector"><span class="header-section-number">3.1.11.7</span> Multiplying a matrix by a vector</a></li>
   </ul></li>
-  <li><a href="#vector-and-matrix" id="toc-vector-and-matrix" class="nav-link" data-scroll-target="#vector-and-matrix"><span class="header-section-number">3.2</span> Vector and matrix</a>
-  <ul>
-  <li><a href="#add-and-subtracting" id="toc-add-and-subtracting" class="nav-link" data-scroll-target="#add-and-subtracting"><span class="header-section-number">3.2.1</span> Add and subtracting</a></li>
-  <li><a href="#mutiplication" id="toc-mutiplication" class="nav-link" data-scroll-target="#mutiplication"><span class="header-section-number">3.2.2</span> Mutiplication</a></li>
-  <li><a href="#transpose-matrix" id="toc-transpose-matrix" class="nav-link" data-scroll-target="#transpose-matrix"><span class="header-section-number">3.2.3</span> Transpose matrix</a></li>
-  <li><a href="#inner-and-outer-product" id="toc-inner-and-outer-product" class="nav-link" data-scroll-target="#inner-and-outer-product"><span class="header-section-number">3.2.4</span> Inner and outer product</a></li>
-  <li><a href="#identity-and-inverse-matrices" id="toc-identity-and-inverse-matrices" class="nav-link" data-scroll-target="#identity-and-inverse-matrices"><span class="header-section-number">3.2.5</span> Identity and inverse matrices</a></li>
   </ul></li>
-  <li><a href="#linear-dependence-and-span" id="toc-linear-dependence-and-span" class="nav-link" data-scroll-target="#linear-dependence-and-span"><span class="header-section-number">3.3</span> Linear Dependence and Span</a></li>
   </ul>
 </nav>
     </div>
@@ -324,7 +325,7 @@ b &amp; d
 \]</span></p>
 <p>The determinant of a matrix equal <span class="math inline">\(det = a.d - b.c\)</span></p>
 <p>Caculate determinant in python</p>
-<div id="a3af4c28" class="cell" data-execution_count="1">
+<div id="cff11f97" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">2</span>],[<span class="dv">3</span>,<span class="dv">4</span>]])</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'matrix a: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">'</span>)</span>
@@ -341,7 +342,7 @@ determinant of a = -2.0000000000000004</code></pre>
 <h4 class="unnumbered anchored" data-anchor-id="x3-matrix">3x3 matrix</h4>
 <p>A figure below show how to calculate determinant for 3x3 matrix. In the following code, I show how to reshape a vector to a 3x3 matrix and calculate the determinant.</p>
 <p><img src="./fig/3x3_determinant.png" class="img-fluid"></p>
-<div id="ced065b6" class="cell" data-execution_count="2">
+<div id="3493fb98" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">## create vector b</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">## reshape to 3x3 matrix</span></span>
@@ -394,7 +395,7 @@ a_{ij} &amp; * &amp; *\\
 0 &amp; 0 &amp; a_{ij}
 \end{pmatrix}
 \]</span></p>
-<div id="7500490b" class="cell" data-execution_count="3">
+<div id="f7b109c0" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>],[<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">2</span>],[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">3</span>]])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'matrix m: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'determinant of m = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>det(m)<span class="sc">}</span><span class="ss"> = 1x2x3'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -414,7 +415,7 @@ a_{ij} &amp; * &amp; *\\
 0 &amp; 0 &amp; 0
 \end{pmatrix}
 \]</span></p>
-<div id="fa9a1edf" class="cell" data-execution_count="4">
+<div id="37a235a1" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> np.array([[<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>],[<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">2</span>],[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]])</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'matrix m: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'determinant of m = </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>det(m)<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -724,9 +725,9 @@ c = 0
 <h3 data-number="3.1.10" class="anchored" data-anchor-id="identity-matrix"><span class="header-section-number">3.1.10</span> Identity matrix</h3>
 <p>The reduced echelon form matrix above also called indentity matrix</p>
 <p>Numpy code below show how to generate indentity matrix with n is the number of row and column of a square matrix</p>
-<div id="669eb9d8" class="cell" data-execution_count="5">
+<div id="f7adfb5b" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>np.identity(n <span class="op">=</span> <span class="dv">4</span>,dtype<span class="op">=</span><span class="bu">int</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="53">
 <pre><code>array([[1, 0, 0, 0],
        [0, 1, 0, 0],
        [0, 0, 1, 0],
@@ -734,279 +735,262 @@ c = 0
 </div>
 </div>
 </section>
-</section>
-<section id="vector-and-matrix" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="vector-and-matrix"><span class="header-section-number">3.2</span> Vector and matrix</h2>
-<section id="add-and-subtracting" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="add-and-subtracting"><span class="header-section-number">3.2.1</span> Add and subtracting</h3>
-<p>Vector</p>
-<p><span class="math display">\[
-\begin{aligned}
-a &amp;= [a_1,a_2,...,a_n] \\
-b &amp;= [b_1,b_2,...,b_n] \\
-c &amp;= a + b \\
-c_i &amp;= a_i + b_i
-\end{aligned}
-\]</span></p>
-<p>Matrix</p>
-<p><span class="math display">\[
-\begin{aligned}
-A &amp;= \begin{Bmatrix}
-a_{11} &amp; a_{21} &amp; ... &amp; a_{ij}\\
-a_{12} &amp; a_{22} &amp; ... &amp; a_{ij}\\
-a_{ij} &amp; a_{ij} &amp; ... &amp; a_{ij}
-\end{Bmatrix}\\
-B &amp;= \begin{Bmatrix}
-b_{11} &amp; b_{21} &amp; ... &amp; b_{ij}\\
-b_{12} &amp; b_{22} &amp; ... &amp; b_{ij}\\
-b_{ij} &amp; b_{ij} &amp; ... &amp; b_{ij}
-\end{Bmatrix}\\
-C &amp;= A + B \\
-c_{i,j} &amp;= a_{i,j}+b_{i,j}
-\end{aligned}
-\]</span></p>
-<div id="60c06ec8" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">### add/subtract vectors</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">3</span>])</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">4</span>,<span class="dv">2</span>])</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(b)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1 3]
-[4 2]</code></pre>
+<section id="vector" class="level3" data-number="3.1.11">
+<h3 data-number="3.1.11" class="anchored" data-anchor-id="vector"><span class="header-section-number">3.1.11</span> Vector</h3>
+<section id="visualization-of-a-vector" class="level4" data-number="3.1.11.1">
+<h4 data-number="3.1.11.1" class="anchored" data-anchor-id="visualization-of-a-vector"><span class="header-section-number">3.1.11.1</span> Visualization of a vector</h4>
+<div id="99862c25" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_vectors(list_v, list_label, list_color):</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    _, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'x'</span>, labelsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    ax.tick_params(axis<span class="op">=</span><span class="st">'y'</span>, labelsize<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks(np.arange(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(np.arange(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    plt.axis([<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>])</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(list_v):</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        sgn <span class="op">=</span> <span class="fl">0.4</span> <span class="op">*</span> np.array([[<span class="dv">1</span>] <span class="cf">if</span> i<span class="op">==</span><span class="dv">0</span> <span class="cf">else</span> [i] <span class="cf">for</span> i <span class="kw">in</span> np.sign(v)])</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        plt.quiver(v[<span class="dv">0</span>], v[<span class="dv">1</span>], color<span class="op">=</span>list_color[i], angles<span class="op">=</span><span class="st">'xy'</span>, scale_units<span class="op">=</span><span class="st">'xy'</span>, scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        ax.text(v[<span class="dv">0</span>]<span class="op">-</span><span class="fl">0.2</span><span class="op">+</span>sgn[<span class="dv">0</span>], v[<span class="dv">1</span>]<span class="op">-</span><span class="fl">0.2</span><span class="op">+</span>sgn[<span class="dv">1</span>], list_label[i], fontsize<span class="op">=</span><span class="dv">14</span>, color<span class="op">=</span>list_color[i])</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    plt.grid()</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    plt.gca().set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="6">
-<pre><code>array([5, 5])</code></pre>
-</div>
-</div>
-<div id="710769bf" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">## add/subtract matrix</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.matrix([[<span class="dv">1</span>,<span class="dv">2</span>],</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">3</span>,<span class="dv">4</span>]])</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.matrix([[<span class="dv">4</span>,<span class="dv">3</span>],</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">2</span>,<span class="dv">1</span>]])</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>A <span class="op">+</span> B</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>matrix([[5, 5],
-        [5, 5]])</code></pre>
-</div>
-</div>
-<div id="d4a4c45c" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">## broastcasting: add a matrix to a vector = add each element i of vector to column i of matrix</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A)</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">+</span> a <span class="op">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[1 2]
- [3 4]]
-[1 3]</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>matrix([[3, 6],
-        [5, 8]])</code></pre>
-</div>
-</div>
-</section>
-<section id="mutiplication" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="mutiplication"><span class="header-section-number">3.2.2</span> Mutiplication</h3>
-<p>Two vectors/matrices can be multiplied if number of columns in first matrix = number of rows in second matrix. Then select column i of 1st matrix and rows i of 2nd matrix then multiple two vectors</p>
-<p><span class="math display">\[
-c_{i,j} = \sum_{k}a_{i,k}b_{k,j}
-\]</span></p>
-<div id="93b3f266" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.matrix([[<span class="dv">3</span>,<span class="dv">1</span>],</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">2</span>,<span class="dv">1</span>]])</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.matrix([[<span class="dv">1</span>,<span class="dv">2</span>],</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>               [<span class="dv">3</span>,<span class="dv">1</span>]])</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'''</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="ss">"A:"</span><span class="ch">\n</span><span class="sc">{</span>A<span class="sc">}</span><span class="ch">\n</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="ss">"B:"</span><span class="ch">\n</span><span class="sc">{</span>B<span class="sc">}</span><span class="ch">\n</span></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="ss">"B*A:"</span><span class="ch">\n</span><span class="sc">{</span>B<span class="op">*</span>A<span class="sc">}</span><span class="ch">\n</span></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="ss">"A*B:"</span><span class="ch">\n</span><span class="sc">{</span>A<span class="op">*</span>B<span class="sc">}</span><span class="ch">\n</span></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="ss">'''</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-"A:"
-[[3 1]
- [2 1]]
-
-"B:"
-[[1 2]
- [3 1]]
-
-"B*A:"
-[[ 7  3]
- [11  4]]
-
-"A*B:"
-[[6 7]
- [5 5]]
-
-</code></pre>
-</div>
-</div>
-</section>
-<section id="transpose-matrix" class="level3" data-number="3.2.3">
-<h3 data-number="3.2.3" class="anchored" data-anchor-id="transpose-matrix"><span class="header-section-number">3.2.3</span> Transpose matrix</h3>
-<div id="5ed9165a" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">## transpose matrix</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A.T)</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((A<span class="op">*</span>B).T <span class="op">==</span> B.T<span class="op">*</span>A.T)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((A<span class="op">*</span>B).T <span class="op">==</span> A.T<span class="op">*</span>B.T) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[3 1]
- [2 1]]
-[[3 2]
- [1 1]]
-[[ True  True]
- [ True  True]]
-[[False False]
- [False False]]</code></pre>
-</div>
-</div>
-</section>
-<section id="inner-and-outer-product" class="level3" data-number="3.2.4">
-<h3 data-number="3.2.4" class="anchored" data-anchor-id="inner-and-outer-product"><span class="header-section-number">3.2.4</span> Inner and outer product</h3>
-<div id="5534f4e6" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">### inner product = dot product</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>a.T<span class="op">@</span>b</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="co">### outer product = rank 1 matrix</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>a.T<span class="op">*</span>b</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>b.T<span class="op">*</span>a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="11">
-<pre><code>array([4, 6])</code></pre>
-</div>
-</div>
-</section>
-<section id="identity-and-inverse-matrices" class="level3" data-number="3.2.5">
-<h3 data-number="3.2.5" class="anchored" data-anchor-id="identity-and-inverse-matrices"><span class="header-section-number">3.2.5</span> Identity and inverse matrices</h3>
-<ul>
-<li>Indentity matrix = a matrix does not change the vector multiply with it. Denote as <span class="math inline">\(I_N \in \mathcal{R}^{N \times N}\)</span></li>
-</ul>
-<p><span class="math display">\[
-\forall_{x \in \mathcal{R}^N} : I_{N}x = x
-\]</span></p>
-<div id="43335648" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>I <span class="op">=</span> np.diag([<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>])</span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">1</span>])</span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(I)</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>I<span class="op">@</span>a</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[1 0 0]
- [0 1 0]
- [0 0 1]]
-[3 4 1]</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="12">
-<pre><code>array([3, 4, 1])</code></pre>
-</div>
-</div>
-<ul>
-<li>Inverse matrix: obtain using Gauss elimination</li>
-</ul>
-<p>The matrix inverse <span class="math inline">\(A^{-1}\)</span> of square matrix <span class="math inline">\(A \in \mathcal{R}^{N \times N}\)</span> is defined by</p>
-<p><span class="math display">\[
-A^{-1}A = I_{N}
-\]</span></p>
-<p>This allow solving the linear systems of the form <span class="math inline">\(Ax = b\)</span></p>
-<p><span class="math display">\[
-\begin{aligned}
-Ax &amp;= b \\
-A^{-1}Ax &amp;= A^{-1}b \\
-I_N x &amp;= A^{-1}b \\
-x &amp;= A^{-1}b
-\end{aligned}
-\]</span></p>
-<p>Remark: This is only possible if <span class="math inline">\(A^{-1}\)</span> exist (has full rank)</p>
-<div id="dca056f1" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.matrix([[<span class="dv">1</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">0</span>]])</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A)</span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.linalg.inv(A)) <span class="co"># get inverse matrix</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>np.linalg.inv(A)<span class="op">@</span>A <span class="co">## have indentity matrix</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[1 1]
- [2 0]]
-[[ 0.   0.5]
- [ 1.  -0.5]]</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="13">
-<pre><code>matrix([[1., 0.],
-        [0., 1.]])</code></pre>
-</div>
-</div>
-<p>Solve linear system <span class="math inline">\(x = A^{-1}b\)</span></p>
-<div id="a800c0f9" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">2</span>,<span class="dv">1</span>])</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>np.linalg.inv(A)<span class="op">@</span>b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="14">
-<pre><code>matrix([[0.5, 1.5]])</code></pre>
-</div>
-</div>
-</section>
-</section>
-<section id="linear-dependence-and-span" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="linear-dependence-and-span"><span class="header-section-number">3.3</span> Linear Dependence and Span</h2>
-<p>The span of a set of vectors is the set of all points obtained by linear combination <span class="math display">\[
-\begin{pmatrix}1&amp;1\\2&amp;0\end{pmatrix} \begin{pmatrix}3\\2\end{pmatrix} = 3 \begin{pmatrix}1\\2\end{pmatrix}
-+ 2 \begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}3\\6\end{pmatrix} \begin{pmatrix}2\\0\end{pmatrix}
-= \begin{pmatrix}5\\6\end{pmatrix}
-\]</span></p>
-<div id="8482258a" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.matrix([[<span class="dv">1</span>,<span class="dv">1</span>],[<span class="dv">2</span>,<span class="dv">0</span>]])</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">3</span>,<span class="dv">2</span>])</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(A<span class="op">@</span>x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[[5 6]]</code></pre>
-</div>
-</div>
-<div id="7eabf470" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co">## plot</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array(A<span class="op">@</span>x).flatten()</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>A1 <span class="op">=</span> np.array(A[:, <span class="dv">0</span>]).flatten()   </span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>A2 <span class="op">=</span> np.array(A[:, <span class="dv">1</span>]).flatten()   </span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>plt.arrow(<span class="dv">0</span>, <span class="dv">0</span>, A1[<span class="dv">0</span>], A1[<span class="dv">1</span>], </span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>          head_width<span class="op">=</span><span class="fl">0.1</span>,color<span class="op">=</span><span class="st">'red'</span>)</span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>plt.arrow(<span class="dv">0</span>, <span class="dv">0</span>, A2[<span class="dv">0</span>], A2[<span class="dv">1</span>], </span>
-<span id="cb35-11"><a href="#cb35-11" aria-hidden="true" tabindex="-1"></a>          head_width<span class="op">=</span><span class="fl">0.1</span>,color<span class="op">=</span><span class="st">'blue'</span>)</span>
-<span id="cb35-12"><a href="#cb35-12" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">0</span>,A1[<span class="dv">0</span>]<span class="op">*</span>x[<span class="dv">0</span>]], [<span class="dv">0</span>,A1[<span class="dv">1</span>]<span class="op">*</span>x[<span class="dv">0</span>]],</span>
-<span id="cb35-13"><a href="#cb35-13" aria-hidden="true" tabindex="-1"></a>         linestyle <span class="op">=</span> <span class="st">"dashed"</span>,color<span class="op">=</span><span class="st">'red'</span>)</span>
-<span id="cb35-14"><a href="#cb35-14" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">3</span>,<span class="dv">5</span>], [<span class="dv">6</span>,<span class="dv">6</span>],</span>
-<span id="cb35-15"><a href="#cb35-15" aria-hidden="true" tabindex="-1"></a>         linestyle <span class="op">=</span> <span class="st">"dashed"</span>,color<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb35-16"><a href="#cb35-16" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">2</span>,<span class="dv">5</span>], [<span class="dv">0</span>,<span class="dv">6</span>],</span>
-<span id="cb35-17"><a href="#cb35-17" aria-hidden="true" tabindex="-1"></a>         linestyle <span class="op">=</span> <span class="st">"dashed"</span>,color<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb35-18"><a href="#cb35-18" aria-hidden="true" tabindex="-1"></a>plt.plot([<span class="dv">0</span>,A2[<span class="dv">0</span>]<span class="op">*</span>x[<span class="dv">1</span>]], [<span class="dv">0</span>,A2[<span class="dv">1</span>]<span class="op">*</span>x[<span class="dv">1</span>]],</span>
-<span id="cb35-19"><a href="#cb35-19" aria-hidden="true" tabindex="-1"></a>         linestyle <span class="op">=</span> <span class="st">"dashed"</span>,color<span class="op">=</span><span class="st">'blue'</span>)</span>
-<span id="cb35-20"><a href="#cb35-20" aria-hidden="true" tabindex="-1"></a>plt.arrow(<span class="dv">0</span>, <span class="dv">0</span>, b[<span class="dv">0</span>], b[<span class="dv">1</span>], </span>
-<span id="cb35-21"><a href="#cb35-21" aria-hidden="true" tabindex="-1"></a>          head_width<span class="op">=</span><span class="fl">0.1</span>,color<span class="op">=</span><span class="st">'black'</span>)</span>
-<span id="cb35-22"><a href="#cb35-22" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb35-23"><a href="#cb35-23" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb35-24"><a href="#cb35-24" aria-hidden="true" tabindex="-1"></a>plt.xticks(np.arange(<span class="dv">0</span>, <span class="dv">11</span>, <span class="dv">1</span>))</span>
-<span id="cb35-25"><a href="#cb35-25" aria-hidden="true" tabindex="-1"></a>plt.yticks(np.arange(<span class="dv">0</span>, <span class="dv">11</span>, <span class="dv">1</span>))</span>
-<span id="cb35-26"><a href="#cb35-26" aria-hidden="true" tabindex="-1"></a>plt.xlim(<span class="op">-</span><span class="dv">1</span>, <span class="dv">7</span>)</span>
-<span id="cb35-27"><a href="#cb35-27" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="op">-</span><span class="dv">1</span>, <span class="dv">7</span>)</span>
-<span id="cb35-28"><a href="#cb35-28" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>)</span>
-<span id="cb35-29"><a href="#cb35-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Visualization of vector v = [1,3]</p>
+<div id="b24419cc" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([[<span class="dv">1</span>],[<span class="dv">3</span>]])</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Arguments: list of vectors as NumPy arrays, labels, colors.</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>plot_vectors([v], [<span class="ss">f"$v$"</span>], [<span class="st">"black"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="mathematic_files/figure-html/cell-17-output-1.png" width="562" height="416" class="figure-img"></p>
+<p><img src="mathematic_files/figure-html/cell-8-output-1.png" width="426" height="411" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="norms-of-vector" class="level4" data-number="3.1.11.2">
+<h4 data-number="3.1.11.2" class="anchored" data-anchor-id="norms-of-vector"><span class="header-section-number">3.1.11.2</span> Norms of vector</h4>
+<p>It is a nonnegative number that describes the size of the vector. Norm of vector can be calculated by:</p>
+<ul>
+<li><p>L1: sum of the absolute values of its components (Manhattan norm)</p></li>
+<li><p>L2: apply pythagorean Theorem (Euclidean norm)</p></li>
+</ul>
+<p>By default, when you specify the norm of the vector, that is L-2 norm</p>
+<p><span class="math display">\[
+\begin{aligned}
+L1 - norm &amp;= |(a,b)|_1 = |a| + |b| \\
+L2 - norm &amp;= |(a,b)|_2 = \sqrt{a^2 + b ^2}
+\end{aligned}
+\]</span></p>
+<div id="154d5c0d" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([[<span class="dv">4</span>],[<span class="dv">3</span>]])</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>np.linalg.norm(v)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="56">
+<pre><code>np.float64(5.0)</code></pre>
+</div>
+</div>
+</section>
+<section id="angle-of-a-vector" class="level4" data-number="3.1.11.3">
+<h4 data-number="3.1.11.3" class="anchored" data-anchor-id="angle-of-a-vector"><span class="header-section-number">3.1.11.3</span> Angle of a vector</h4>
+<div id="e054c9ea" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Arc</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_vectors2(list_v, list_label, list_color):</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    _, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">5</span>))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    ax.set_xticks(np.arange(<span class="op">-</span><span class="dv">10</span>, <span class="dv">11</span>))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    ax.set_yticks(np.arange(<span class="op">-</span><span class="dv">10</span>, <span class="dv">11</span>))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    ax.axvline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span><span class="fl">1.5</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, v <span class="kw">in</span> <span class="bu">enumerate</span>(list_v):</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        x, y <span class="op">=</span> v</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw vector</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>        ax.quiver(<span class="dv">0</span>, <span class="dv">0</span>, x, y,</span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>                  color<span class="op">=</span>list_color[i],</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>                  angles<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>                  scale_units<span class="op">=</span><span class="st">'xy'</span>,</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>                  scale<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Label vector</span></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>        ax.text(x <span class="op">*</span> <span class="fl">1.05</span>, y <span class="op">*</span> <span class="fl">1.05</span>, list_label[i],</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>                fontsize<span class="op">=</span><span class="dv">14</span>, color<span class="op">=</span>list_color[i])</span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Angle with x-axis</span></span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        theta <span class="op">=</span> np.degrees(np.arctan2(y, x))</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Draw angle arc</span></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>        arc <span class="op">=</span> Arc((<span class="dv">0</span>, <span class="dv">0</span>),</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>                  width<span class="op">=</span><span class="dv">2</span>, height<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>                  angle<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>                  theta1<span class="op">=</span><span class="dv">0</span>,</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>                  theta2<span class="op">=</span>theta,</span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a>                  color<span class="op">=</span>list_color[i],</span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a>                  linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>        ax.add_patch(arc)</span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Place theta label</span></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>        theta_rad <span class="op">=</span> np.radians(theta <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>        ax.text(<span class="fl">0.9</span> <span class="op">*</span> np.cos(theta_rad),</span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>                <span class="fl">0.9</span> <span class="op">*</span> np.sin(theta_rad),</span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>                <span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs">"</span>,</span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>                fontsize<span class="op">=</span><span class="dv">14</span>,</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>                color<span class="op">=</span>list_color[i])</span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a>    ax.grid()</span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>    ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="c6a09698" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>plot_vectors2(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    list_v<span class="op">=</span>[np.array([<span class="dv">4</span>, <span class="dv">3</span>])],</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    list_label<span class="op">=</span>[<span class="vs">r"</span><span class="dv">$</span><span class="ch">\v</span><span class="vs">ec{v}</span><span class="dv">$</span><span class="vs">"</span>],</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    list_color<span class="op">=</span>[<span class="st">"blue"</span>]</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mathematic_files/figure-html/cell-11-output-1.png" width="435" height="416" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="math display">\[
+\begin{aligned}
+tan(\theta) = \frac{3}{4} \\
+\theta = arctan(\frac{3}{4}) = 0.64 = 36.87^{\circ}
+\end{aligned}
+\]</span></p>
+</section>
+<section id="scalar-multiplication" class="level4" data-number="3.1.11.4">
+<h4 data-number="3.1.11.4" class="anchored" data-anchor-id="scalar-multiplication"><span class="header-section-number">3.1.11.4</span> Scalar multiplication</h4>
+<p>Scalar multiplication of a vector <span class="math inline">\(\mathcal{v} = [v_1 \ v_2 \ ... \ v_n]^T \in \mathbb{R}^n\)</span> by a scalar <span class="math inline">\(k\)</span> is a vector <span class="math inline">\(kv = [kv_1 \ kv_2 \ ... \ kv_n]^T\)</span>. (element by element multiplication). If <span class="math inline">\(k &gt; 0\)</span> , then <span class="math inline">\(kv\)</span> is a vector pointing in the same direction as <span class="math inline">\(v\)</span> and it is <span class="math inline">\(k\)</span> times as long as <span class="math inline">\(v\)</span>. If <span class="math inline">\(k = 0\)</span> , then <span class="math inline">\(kv\)</span> is a zero vector. If <span class="math inline">\(k&lt;0\)</span>, vector <span class="math inline">\(kv\)</span> will be pointing in the opposite direction.</p>
+<div id="db304dc7" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plot_vectors([v, <span class="dv">2</span><span class="op">*</span>v, <span class="op">-</span><span class="dv">2</span><span class="op">*</span>v], [<span class="ss">f"$v$"</span>, <span class="ss">f"$2v$"</span>, <span class="ss">f"$-2v$"</span>], [<span class="st">"black"</span>, <span class="st">"green"</span>, <span class="st">"blue"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mathematic_files/figure-html/cell-12-output-1.png" width="426" height="411" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The green line shows vector v = (4,3) multiply scalar 2, while the blue shows vector v = (4,3) multiply scalar -2.</p>
+</section>
+<section id="sum-of-vectors" class="level4" data-number="3.1.11.5">
+<h4 data-number="3.1.11.5" class="anchored" data-anchor-id="sum-of-vectors"><span class="header-section-number">3.1.11.5</span> Sum of vectors</h4>
+<p>Sum of vectors (vector addition) can be performed by adding the corresponding components of the vectors</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal{v} &amp;= [v_1 \ v_2 \ ... \ v_n]^T \in \mathbb{R}^n \\
+\mathcal{w} &amp;= [w_1 \ w_2 \ ... \ W_n]^T \in \mathbb{R}^n \\
+\mathcal{v + w} &amp;= [v_1 + w_1 \ v_2 + w_2 \ ... \ v_n + w_n]^T
+\end{aligned}
+\]</span></p>
+<div id="8b4c96f2" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([[<span class="dv">1</span>],[<span class="dv">3</span>]])</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([[<span class="dv">4</span>],[<span class="op">-</span><span class="dv">1</span>]])</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>plot_vectors([v, w, v <span class="op">+</span> w], [<span class="ss">f"$v$"</span>, <span class="ss">f"$w$"</span>, <span class="ss">f"$v + w$"</span>], [<span class="st">"black"</span>, <span class="st">"black"</span>, <span class="st">"red"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mathematic_files/figure-html/cell-13-output-1.png" width="426" height="411" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="dot-product" class="level4" data-number="3.1.11.6">
+<h4 data-number="3.1.11.6" class="anchored" data-anchor-id="dot-product"><span class="header-section-number">3.1.11.6</span> Dot product</h4>
+<p>The dot product (or scalar product) is an algebraic operation that takes two vectors <span class="math inline">\(\mathcal{x} = [x_1 \ x_2 \ ... \ x_n]^T \in \mathbb{R}^n\)</span> and <span class="math inline">\(\mathcal{y} = [y_1 \ y_2 \ ... \ y_n]^T \in \mathbb{R}^n\)</span> and return a <strong>scalar</strong>. The dot product can be represented with a dot operator <span class="math inline">\(x \cdot y\)</span> and defined as:</p>
+<p><span class="math display">\[
+x \cdot y = \sum_{i=1}^{n} x_i y_i = x_1 y_1 + x_2 y_2 + ... + x_n y_n
+\]</span></p>
+<div id="88cee043" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="op">-</span><span class="dv">2</span>, <span class="op">-</span><span class="dv">5</span>])</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'dot product by numpy:</span><span class="sc">{</span>np<span class="sc">.</span>dot(x,y)<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'dot product by base:</span><span class="sc">{</span>x <span class="op">@</span> y<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dot product by numpy:3
+dot product by base:3</code></pre>
+</div>
+</div>
+<p>The dot product of any two <strong>orthogonal</strong> vectors must be zero, because in Euclidean space, a a Euclidean vector has both magnitude and direction. The dot product of two vectors x and y is defined by:</p>
+<p><span class="math display">\[
+x \cdot y = |x| |y| cos(theta)
+\]</span></p>
+<p>Where <span class="math inline">\(\theta\)</span> is the angle between two vectors</p>
+<div id="6d1a749d" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>,<span class="dv">3</span>])</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> np.array([<span class="dv">6</span>,<span class="dv">2</span>])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>plot_vectors([v, w], [<span class="ss">f"$v$"</span>, <span class="ss">f"$w$"</span>], [<span class="st">"black"</span>, <span class="st">"red"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mathematic_files/figure-html/cell-15-output-1.png" width="426" height="411" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>and when two vectors are orthogonal, <span class="math inline">\(theta = 90^{\circ} \rightarrow cos(90^{\circ}) = 0\)</span></p>
+<div id="40f499de" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>np.dot(v,w)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="63">
+<pre><code>np.int64(0)</code></pre>
+</div>
+</div>
+</section>
+<section id="multiplying-a-matrix-by-a-vector" class="level4" data-number="3.1.11.7">
+<h4 data-number="3.1.11.7" class="anchored" data-anchor-id="multiplying-a-matrix-by-a-vector"><span class="header-section-number">3.1.11.7</span> Multiplying a matrix by a vector</h4>
+<p>We have a matrix and want to multiply it by a vector <span class="math inline">\(a = [1,2,3]\)</span>. We select row i of a matrix and dot product with a vector, then we have the scalar at the position i of the vector result</p>
+<p><span class="math display">\[
+M =
+\begin{pmatrix}
+1 &amp; 1 &amp; 1 \\
+1 &amp; 2 &amp; 1 \\
+1 &amp; 1 &amp; 2 \\
+\end{pmatrix}
+\]</span></p>
+<ul>
+<li><p>Take first row of matrix M = [1,1,1] multiple with a = [1,2,3], dot product is 1x1+1x2+1x3 = 6</p></li>
+<li><p>Take second row of matrix M = [1,2,1] multiple with a = [1,2,3], dot product is 1x1+2x2+1x3 = 8</p></li>
+<li><p>Take third row of matrix M = [1,1,2] multiple with a = [1,2,3], dot product is 1x1+1x2+2x3 = 9</p></li>
+</ul>
+<p>and the result vector is <span class="math inline">\(M \times a\)</span> = [6,8,9]</p>
+<div id="d74fb515" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>])</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>M <span class="op">=</span> np.reshape(M,(<span class="dv">3</span>,<span class="dv">3</span>))</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>])</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'matrix M: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>M<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'vector a: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>a<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'M x a: </span><span class="ch">\n</span><span class="ss"> </span><span class="sc">{</span>M<span class="op">@</span>a<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>matrix M: 
+ [[1 1 1]
+ [1 2 1]
+ [1 1 2]]
+vector a: 
+ [1 2 3]
+M x a: 
+ [6 8 9]</code></pre>
+</div>
+</div>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
